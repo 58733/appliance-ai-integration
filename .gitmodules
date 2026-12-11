@@ -1,0 +1,20 @@
+[submodule "upstream/fluxhub"]
+	path = upstream/fluxhub
+	url = https://github.com/henryz78/Fluxhub.git
+	branch = main
+[submodule "upstream/glasmio"]
+	path = upstream/glasmio
+	url = https://github.com/NEORUAA/Glasmio.git
+	branch = main
+[submodule "upstream/opencyvis-phone"]
+	path = upstream/opencyvis-phone
+	url = https://github.com/opencyvis/opencyvis-phone.git
+	branch = main
+[submodule "upstream/dsh-go-second-screen"]
+	path = upstream/dsh-go-second-screen
+	url = https://github.com/wj5403293/dsh-go-second-screen.git
+	branch = main
+[submodule "upstream/idroid"]
+	path = upstream/iDroid
+	url = https://github.com/tiann/iDroid.git
+	branch = main

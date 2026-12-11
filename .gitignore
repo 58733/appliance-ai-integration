@@ -1,0 +1,23 @@
+# 构建产物
+build/
+*/build/
+.gradle/
+.gradle-home/
+.toolchain/
+local.properties
+*.iml
+.idea/
+
+# Gradle wrapper jar 保留（可复现构建必需），只忽略缓存
+.gradle/wrapper/dists/
+
+# 上游 submodule 内容不入库（只记录 commit 引用）
+upstream/fluxhub/
+upstream/glasmio/
+upstream/opencyvis-phone/
+upstream/dsh-go-second-screen/
+upstream/idroid/
+
+# OS / 编辑器
+.DS_Store
+*.swp

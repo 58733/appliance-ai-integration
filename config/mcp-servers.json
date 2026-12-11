@@ -1,0 +1,58 @@
+{
+  "$comment": [
+    "Fluxhub/集成层要连接的 MCP 服务器配置。",
+    "事实：dsh-go-second-screen 的 screen/bin/mcp-server.mjs 是 Node stdio 进程，",
+    "Android 应用进程内无法直接 fork Node。因此需要一个桥接：在设备或同机 PC 上",
+    "启动 stdio→HTTP 网关，集成层的 HttpJsonRpcTransport 连接该网关的 HTTP 端点。",
+    "本文件描述协议契约与工具子集，不假设 stdio 可直接在 Android 内运行。"
+  ],
+  "schemaVersion": "1.0",
+  "transport": {
+    "type": "http-jsonrpc-2.0",
+    "endpointDefault": "http://127.0.0.1:18765/mcp",
+    "endpointOverrideEnv": "APPLIANCE_MCP_ENDPOINT",
+    "bridgedFrom": {
+      "upstream": "https://github.com/wj5403293/dsh-go-second-screen",
+      "stdioEntry": "screen/bin/mcp-server.mjs",
+      "nodeCommand": "node",
+      "daemon": "screen/bin/vdisplayd.mjs (HTTP /cmd on 127.0.0.1:<dynamic port>)",
+      "note": "stdio 网关仅做协议转换；真正状态在 daemon。工具行为与 DSH 插件一致。"
+    }
+  },
+  "handshake": {
+    "protocolVersion": "2025-06-18",
+    "initializeOnce": true,
+    "sendInitializedNotification": true
+  },
+  "exposedToolsVerified": {
+    "$comment": "来自 mcp-server.mjs 源码核查；非 README 宣称的 49 个。",
+    "screen": [
+      "vdisplay_start", "vdisplay_stop", "vdisplay_status", "vdisplay_launch",
+      "vdisplay_shot", "vdisplay_text", "vdisplay_input", "screen_shot_main",
+      "vdisplay_apps", "screen_modes", "screen_pool", "screen_new", "screen_use",
+      "screen_close", "screen_check_app", "screen_claim_app", "screen_release_app",
+      "screen_leases"
+    ],
+    "hiddenByUpstream": ["vdisplay_stream", "vdisplay_stream_stop"],
+    "notInThisServer": {
+      "webPackage": [
+        "web_browser", "web_ensure", "web_open", "web_read", "web_click",
+        "web_fill", "web_shot", "web_close", "web_attach", "web_tabs"
+      ],
+      "reason": "web 包是独立 CDP 链路，不在 mcp-server.mjs 的 ACTION_MAP 内"
+    }
+  },
+  "toolCallPolicy": {
+    "idempotencyKeyRequired": true,
+    "sameKeySamePayloadReturnsCached": true,
+    "sameKeyDifferentPayloadRejected": true,
+    "cacheOnlySuccessfulResults": true,
+    "retryTransientOnly": ["connection-error", "http-5xx", "http-429"],
+    "doNotRetry": ["jsonrpc-error", "tool-isError"]
+  },
+  "safety": {
+    "takeoverStopsAiInput": true,
+    "idroidLockScreen": "unavailable-upstream (iDroid README: 'there is no lock screen yet')",
+    "passwordEntry": "unverified-upstream"
+  }
+}
